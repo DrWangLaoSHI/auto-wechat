@@ -1,18 +1,8 @@
-# WeChat Automation Skills - 微信自动化技能套件
+# WeChat Automation - 微信自动化技能
 
-🤖 完整的 Windows 微信客户端自动化技能套件，支持消息发送、文件传输、聊天窗口管理。
+🤖 Windows 微信客户端自动化技能，支持消息发送、文件传输、聊天窗口管理。
 
----
-
-## 📦 套件包含
-
-| 技能 | 功能 | 说明 |
-|------|------|------|
-| `wechat-wake` | 微信唤醒 | 自动唤醒微信窗口到屏幕最前方 |
-| `wechat-search-chat` | 搜索聊天 | 使用快捷键搜索并打开指定聊天窗口 |
-| `wechat-send-message` | 发送消息 | 在已打开的聊天窗口中发送文本消息 |
-| `wechat-send-file` | 发送文件 | 在已打开的聊天窗口中发送文件/图片 |
-| `wechat-automation` | 通用入口 | 整合以上技能的统一入口脚本 |
+**版本：** v2.0.0（整合版）
 
 ---
 
@@ -37,10 +27,7 @@
 #### 方式 1：Git 克隆
 
 ```bash
-# 1. 下载技能包
 git clone https://github.com/DrWangLaoSHI/auto-wechat.git
-
-# 2. 复制技能到 workspace
 cp -r auto-wechat/skills/* <workspace>/skills/
 ```
 
@@ -71,36 +58,39 @@ npx skills add github.com/DrWangLaoSHI/auto-wechat
 "给李四发个文件"
 ```
 
-**AI 会自动：**
-1. 唤醒微信（如果需要）
-2. 搜索聊天窗口
-3. 发送消息或文件
+### 命令行调用
 
-**无需手动运行脚本！**
+```bash
+# 发送文本消息
+python skills/wechat/scripts/main.py 文件传输助手 测试消息
+
+# 发送文件/图片
+python skills/wechat/scripts/main.py 文件传输助手 C:\path\to\image.png --file
+
+# 发送给指定联系人
+python skills/wechat/scripts/main.py 张三 你好，最近怎么样？
+```
 
 ---
 
-## 📋 完整调用流程
-
-微信自动化需要按**严格顺序**调用三个技能：
+## 📁 文件结构
 
 ```
-┌─────────────────┐
-│  1. wechat-wake │  唤醒微信窗口
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────────┐
-│  2. wechat-search   │  搜索并打开聊天窗口
-└────────┬────────────┘
-         │
-         ▼
-┌─────────────────────┐
-│  3. wechat-send     │  发送消息或文件
-└─────────────────────┘
+wechat-automation/
+├── README.md                     # 本文件
+├── LICENSE                       # MIT 开源协议
+├── CONFIG.md                     # 微信快捷键配置指南
+├── skills/
+│   └── wechat/
+│       ├── SKILL.md              # 技能文档
+│       └── scripts/
+│           ├── main.py           # 统一入口
+│           ├── wake.py           # 唤醒微信
+│           ├── search_chat.py    # 搜索聊天
+│           ├── send_message.py   # 发送文本
+│           └── send_file.py      # 发送文件
+└── examples/                     # 使用示例（可选）
 ```
-
-**注意：** 顺序不能颠倒，每个步骤之间需要 1-2 秒等待时间。
 
 ---
 
@@ -111,7 +101,7 @@ npx skills add github.com/DrWangLaoSHI/auto-wechat
 | 操作系统 | Windows 10/11 |
 | Python | 3.8+ |
 | 微信 | PC 版已安装并登录 |
-| 快捷键 | **默认** `Ctrl+Alt+W`（微信中配置） |
+| 快捷键 | `Ctrl+Alt+W`（微信中配置） |
 | 依赖库 | `pyautogui`, `pyperclip` |
 
 ### 安装依赖
@@ -122,55 +112,17 @@ pip install pyautogui pyperclip
 
 ---
 
-## 📁 文件结构
-
-```
-wechat-automation-skills/
-├── README.md                     # 本文件
-├── LICENSE                       # 开源协议
-├── CONFIG.md                     # ⚠️ 微信快捷键配置指南（必读）
-├── skills/                       # 技能目录
-│   ├── wechat-wake/
-│   │   ├── SKILL.md
-│   │   └── scripts/
-│   │       └── wake_wechat.py
-│   ├── wechat-search-chat/
-│   │   ├── SKILL.md
-│   │   └── scripts/
-│   │       └── search_chat.py
-│   ├── wechat-send-message/
-│   │   ├── SKILL.md
-│   │   ├── SKILL-SEND-FILE.md
-│   │   └── scripts/
-│   │       ├── send_message.py
-│   │       └── send_file.py
-│   └── wechat-automation/
-│       ├── SKILL.md
-│       └── scripts/
-│           └── main.py           # 通用入口
-└── examples/                     # 使用示例（可选）
-```
-```
-
----
-
 ## 💡 使用示例
-
-**通过自然对话与 AI 交互即可，无需直接运行脚本。**
 
 ### 示例 1：发送日常消息
 
 **对 AI 说：**
 > "给文件传输助手发个消息，说今天天气不错"
 
-**AI 会自动调用微信技能发送。**
-
 ### 示例 2：发送截图
 
 **对 AI 说：**
 > "把这张截图发到文件传输助手"
-
-**AI 会自动识别图片并发送。**
 
 ### 示例 3：唤醒微信
 
@@ -181,15 +133,11 @@ wechat-automation-skills/
 
 **对 AI 说：**
 > "打开文件传输助手的聊天窗口"
-> "找一下张三的聊天"
 
 ### 示例 5：发送文件
 
 **对 AI 说：**
 > "把这个文档发给张三"
-> "把这张图片发到项目群"
-
-
 
 ---
 
@@ -216,23 +164,14 @@ wechat-automation-skills/
 
 ### 快捷键无响应
 
-**原因：** 微信快捷键未配置或与默认值不同
-
 **解决：**
 1. 打开微信 → 设置 → 快捷键
-2. 确认「打开/关闭微信主面板」快捷键
-3. 如果是其他快捷键，可对 AI 说："修改微信快捷键为 [你的快捷键]"
-4. 或修改脚本：`skills/wechat-wake/scripts/wake_wechat.py`
+2. 确认「打开/关闭微信主面板」快捷键为 `Ctrl+Alt+W`
+3. 测试快捷键是否有效
 
 ### 微信未唤醒
 
 确保微信已安装并登录，检查任务栏是否有微信图标。
-
-### 搜索结果为空
-
-1. 确认聊天名称准确
-2. 检查是否有该聊天对象
-3. 尝试手动搜索确认名称
 
 ### 消息未发送
 
@@ -250,14 +189,16 @@ wechat-automation-skills/
 
 ## 📝 更新日志
 
-### v1.0.0 (2026-02-28)
+### v2.0.0 (2026-02-28)
 
-- ✅ 初始版本发布
-- ✅ wechat-wake 微信唤醒
-- ✅ wechat-search-chat 聊天窗口搜索
-- ✅ wechat-send-message 消息发送
-- ✅ wechat-send-file 文件发送
-- ✅ wechat-automation 通用入口
+- ✅ 整合 4 个分散技能为统一 `wechat/` 目录
+- ✅ 新增统一入口脚本 `main.py`
+- ✅ 简化脚本命名（wake.py, search_chat.py 等）
+- ✅ 删除冗余独立脚本
+
+### v1.0.0 (2026-02-25)
+
+- ✅ 初始版本（分散的 4 个技能目录）
 
 ---
 
@@ -278,4 +219,3 @@ MIT License
 - **GitHub 仓库：** https://github.com/DrWangLaoSHI/auto-wechat
 - [OpenClaw 官方文档](https://docs.openclaw.ai)
 - [ClawHub 技能市场](https://clawhub.com)
-- [OpenClaw GitHub](https://github.com/openclaw/openclaw)

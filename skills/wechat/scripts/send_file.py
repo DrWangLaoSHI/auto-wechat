@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 微信发送文件/图片脚本
-功能：通过 win32clipboard 复制文件到剪贴板并粘贴到微信聊天窗口
+功能：通过 PowerShell Set-Clipboard 复制文件到剪贴板并粘贴到微信聊天窗口
 前提：聊天窗口已打开，光标已聚焦到输入框
 """
 
@@ -9,6 +10,7 @@ import pyautogui
 import time
 import sys
 import os
+import subprocess
 
 pyautogui.PAUSE = 0.5
 pyautogui.FAILSAFE = True
@@ -24,15 +26,7 @@ def copy_file_to_clipboard(file_path):
     Returns:
         bool: 是否成功
     """
-    if sys.platform != 'win32':
-        print("[ERROR] 仅支持 Windows 系统")
-        return False
-    
-    # 获取文件绝对路径
     abs_path = os.path.abspath(file_path)
-    
-    # 使用 PowerShell Set-Clipboard -Path 复制文件
-    import subprocess
     
     print(f"      执行 PowerShell 命令...")
     ps_command = f"Set-Clipboard -Path '{abs_path}'"
@@ -59,12 +53,10 @@ def send_file(file_path, message=None):
         file_path: 文件路径
         message: 附加消息（可选）
     """
-    # 检查文件是否存在
     if not os.path.exists(file_path):
         print(f"[ERROR] 文件不存在：{file_path}")
         return False
     
-    # 步骤 1: 复制文件到剪贴板
     print(f"\n[步骤 1] 复制文件到剪贴板...")
     print(f"      文件：{file_path}")
     
@@ -75,18 +67,15 @@ def send_file(file_path, message=None):
     
     time.sleep(0.5)
     
-    # 步骤 2: 粘贴到微信（Ctrl+V）
     print("\n[步骤 2] 粘贴文件到微信...")
     pyautogui.hotkey('ctrl', 'v')
     time.sleep(1.5)
     
-    # 步骤 3: 发送文件
     if message:
         print("\n[步骤 3] 发送文件...")
         pyautogui.press('enter')
         time.sleep(0.5)
         
-        # 发送附加消息
         print("\n[步骤 4] 发送附加消息...")
         import pyperclip
         pyperclip.copy(message)
@@ -100,7 +89,6 @@ def send_file(file_path, message=None):
     
     time.sleep(1)
     
-    # 完成
     print("\n[完成] 文件已发送")
     return True
 
@@ -115,10 +103,8 @@ def main(file_path, message=None):
         print(f"消息：{message}")
     print("="*60)
     
-    # 发送文件
     success = send_file(file_path, message)
     
-    # 结果
     print("\n" + "="*60)
     if success:
         print("[完成] 文件发送成功")
