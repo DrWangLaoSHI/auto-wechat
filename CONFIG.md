@@ -6,6 +6,19 @@
 
 ---
 
+## 依赖安装
+
+使用前请安装 Python 依赖：
+
+```bash
+pip install pyautogui pyperclip
+```
+
+- `pyautogui` - 模拟键盘鼠标（快捷键、粘贴、发送）
+- `pyperclip` - 剪贴板操作（复制中文消息）
+
+---
+
 ## 配置方法
 
 1. 打开微信 PC 版

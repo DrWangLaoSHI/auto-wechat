@@ -112,13 +112,12 @@ npx skills add <github-username>/wechat-automation-skills
 | Python | 3.8+ |
 | 微信 | PC 版已安装并登录 |
 | 快捷键 | **默认** `Ctrl+Alt+W`（微信中配置） |
-| 依赖库 | `pyautogui`, `pyperclip`, `playwright` |
+| 依赖库 | `pyautogui`, `pyperclip` |
 
 ### 安装依赖
 
 ```bash
-pip install pyautogui pyperclip playwright
-playwright install chromium
+pip install pyautogui pyperclip
 ```
 
 ---
