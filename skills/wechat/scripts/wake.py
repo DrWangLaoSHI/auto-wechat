@@ -100,8 +100,8 @@ def main():
     
     if not wechat_windows:
         print("      [WARN] 未找到微信窗口（可能在托盘）")
-        print("\n[2/5] 尝试快捷键唤醒 (ctrl+alt+w)...")
-        pyautogui.hotkey('ctrl', 'alt', 'w')
+        print("\n[2/5] 尝试快捷键唤醒 (ctrl+alt+s)...")
+        pyautogui.hotkey('ctrl', 'alt', 's')
         time.sleep(2)
         
         wechat_windows = get_wechat_windows()

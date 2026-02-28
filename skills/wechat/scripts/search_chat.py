@@ -65,13 +65,13 @@ def search_chat(chat_name):
     print(f"\n[步骤 2] 搜索：{chat_name}...")
     paste_and_enter(chat_name)
     
-    print("\n[步骤 3] 重置微信窗口焦点（Ctrl+Alt+W × 2）...")
+    print("\n[步骤 3] 重置微信窗口焦点（Ctrl+Alt+S × 2）...")
     print("      第一次：隐藏微信...")
-    pyautogui.hotkey('ctrl', 'alt', 'w')
+    pyautogui.hotkey('ctrl', 'alt', 's')
     time.sleep(1)
     
     print("      第二次：唤醒微信...")
-    pyautogui.hotkey('ctrl', 'alt', 'w')
+    pyautogui.hotkey('ctrl', 'alt', 's')
     time.sleep(1.5)
     
     print("\n[完成] 已进入聊天窗口，光标应已聚焦到输入框")

@@ -219,23 +219,21 @@ python scripts/send_file.py <文件路径> <附加消息>
 
 ### 修改微信快捷键
 
-如果微信的唤醒快捷键发生变化（默认 `Ctrl+Alt+W`），需要修改以下文件：
+**当前默认快捷键：** `Ctrl+Alt+S`
+
+如果微信的唤醒快捷键发生变化，只需修改以下 2 个文件：
 
 | 文件 | 位置 | 修改内容 |
 |------|------|----------|
-| `scripts/wake.py` | 第 104 行附近 | `pyautogui.hotkey('ctrl', 'alt', 'w')` |
-| `scripts/search_chat.py` | 第 70、74 行附近 | `pyautogui.hotkey('ctrl', 'alt', 'w')`（2 处） |
+| `scripts/wake.py` | 约第 104 行 | `pyautogui.hotkey('ctrl', 'alt', 's')` |
+| `scripts/search_chat.py` | 约第 70、74 行 | `pyautogui.hotkey('ctrl', 'alt', 's')`（2 处） |
 
 **修改步骤：**
-1. 搜索所有脚本中的 `pyautogui.hotkey` 调用
-2. 找出所有使用 `ctrl+alt+?` 组合键的地方
-3. 统一修改为新的快捷键
-4. 同时更新打印提示文字（如 `[步骤 3] 重置微信窗口焦点（Ctrl+Alt+W × 2）...`）
+1. 修改 `wake.py` 中的快捷键
+2. 修改 `search_chat.py` 中的快捷键（2 处）
+3. 同时更新打印提示文字（如 `[步骤 3] 重置微信窗口焦点（Ctrl+Alt+S × 2）...`）
 
-**检查命令（PowerShell）：**
-```powershell
-Get-ChildItem "skills/wechat/scripts" -Recurse -Include *.py | ForEach-Object { Select-String -Path $_.FullName -Pattern "hotkey" }
-```
+**快捷方式：** 对 AI 说 "修改微信快捷键为 Ctrl+Alt+X"，AI 会自动修改这 2 个文件。
 
 ## 更新日志
 

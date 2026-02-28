@@ -2,7 +2,7 @@
 
 🤖 Windows 微信客户端自动化技能，支持消息发送、文件传输、聊天窗口管理。
 
-**版本：** v2.0.0（整合版）
+**版本：** v2.0.0（完整版 - 每个脚本可独立运行）
 
 ---
 
@@ -12,11 +12,11 @@
 
 **本技能需要配置微信快捷键！**
 
-**默认快捷键：** `Ctrl+Alt+W`（打开/关闭微信主面板）
+**默认快捷键：** `Ctrl+Alt+S`（打开/关闭微信主面板）
 
 **安装后请：**
 1. 打开微信 → 设置 → 快捷键
-2. 配置「打开/关闭微信主面板」为 `Ctrl+Alt+W`
+2. 配置「打开/关闭微信主面板」为 `Ctrl+Alt+S`
 3. 测试快捷键是否有效
 
 **如需修改快捷键，可对 AI 说：**
@@ -61,14 +61,13 @@ npx skills add github.com/DrWangLaoSHI/auto-wechat
 ### 命令行调用
 
 ```bash
-# 发送文本消息
-python skills/wechat/scripts/main.py 文件传输助手 测试消息
+# 通过统一入口
+python main.py 文件传输助手 测试消息
+python main.py 文件传输助手 C:\image.png --file
 
-# 发送文件/图片
-python skills/wechat/scripts/main.py 文件传输助手 C:\path\to\image.png --file
-
-# 发送给指定联系人
-python skills/wechat/scripts/main.py 张三 你好，最近怎么样？
+# 直接调用发送脚本（完整流程，可独立运行）
+python send_message.py 文件传输助手 你好
+python send_file.py 文件传输助手 C:\image.png
 ```
 
 ---
@@ -80,17 +79,21 @@ wechat-automation/
 ├── README.md                     # 本文件
 ├── LICENSE                       # MIT 开源协议
 ├── CONFIG.md                     # 微信快捷键配置指南
-├── skills/
-│   └── wechat/
-│       ├── SKILL.md              # 技能文档
-│       └── scripts/
-│           ├── main.py           # 统一入口
-│           ├── wake.py           # 唤醒微信
-│           ├── search_chat.py    # 搜索聊天
-│           ├── send_message.py   # 发送文本
-│           └── send_file.py      # 发送文件
-└── examples/                     # 使用示例（可选）
+└── skills/
+    └── wechat/
+        ├── SKILL.md              # 技能文档
+        └── scripts/
+            ├── main.py           # 统一入口（可选）
+            ├── wake.py           # 唤醒微信（被调用）
+            ├── search_chat.py    # 搜索聊天（被调用）
+            ├── send_message.py   # 发送文本（完整流程）
+            └── send_file.py      # 发送文件（完整流程）
 ```
+
+**说明：**
+- `send_message.py` 和 `send_file.py` 是完整流程脚本，可独立运行
+- `wake.py` 和 `search_chat.py` 是基础组件，被发送脚本调用
+- `main.py` 是统一入口，根据参数调用对应脚本（可选使用）
 
 ---
 
@@ -195,6 +198,13 @@ pip install pyautogui pyperclip
 - ✅ 新增统一入口脚本 `main.py`
 - ✅ 简化脚本命名（wake.py, search_chat.py 等）
 - ✅ 删除冗余独立脚本
+
+### v2.0.1 (2026-02-28)
+
+- ✅ `send_message.py` 和 `send_file.py` 改为完整流程（可独立运行）
+- ✅ 修复 `send_file.py` 漏掉复制文件的 bug
+- ✅ 默认快捷键改为 `Ctrl+Alt+S`
+- ✅ 每个发送脚本内部调用 `wake.py` + `search_chat.py`
 
 ### v1.0.0 (2026-02-25)
 

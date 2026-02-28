@@ -2,7 +2,7 @@
 
 ## 默认快捷键
 
-**`Ctrl+Alt+W`**（打开/关闭微信主面板）
+**`Ctrl+Alt+S`**（打开/关闭微信主面板）
 
 ---
 
@@ -23,7 +23,7 @@ pip install pyautogui pyperclip
 
 1. 打开微信 PC 版
 2. 设置 → 快捷键
-3. 配置「打开/关闭微信主面板」为 `Ctrl+Alt+W`
+3. 配置「打开/关闭微信主面板」为 `Ctrl+Alt+S`
 4. 确认保存
 
 ---
@@ -41,7 +41,7 @@ AI 会自动修改相关脚本配置。
 ## 验证配置
 
 1. 最小化微信窗口
-2. 按下 `Ctrl+Alt+W`
+2. 按下 `Ctrl+Alt+S`
 3. 微信应该弹出到前台
 
 ---
@@ -50,7 +50,7 @@ AI 会自动修改相关脚本配置。
 
 ### 1. 快捷键冲突
 
-如果 `Ctrl+Alt+X` 已被其他程序占用：
+如果 `Ctrl+Alt+S` 已被其他程序占用：
 - 方案 A：修改其他程序的快捷键
 - 方案 B：修改微信快捷键为其他组合（如 `Ctrl+Alt+W`）
 - 方案 C：在技能脚本中修改快捷键配置
@@ -71,33 +71,12 @@ AI 会自动修改相关脚本配置。
 
 ## 🔧 修改技能中的快捷键
 
-如果使用了非标准快捷键，需要修改脚本：
+如果使用了非标准快捷键，只需修改以下 2 个文件：
 
-### 修改 wechat-wake
-
-编辑 `skills/wechat-wake/scripts/wake_wechat.py`：
-
-```python
-# 找到这一行（约第 80 行）
-pyautogui.hotkey('ctrl', 'alt', 'x')
-
-# 修改为你的快捷键，例如：
-pyautogui.hotkey('ctrl', 'alt', 'w')
-```
-
-### 修改 wechat-search-chat
-
-编辑 `skills/wechat-search-chat/scripts/search_chat.py`：
-
-```python
-# 找到这一行（约第 60 行）
-pyautogui.hotkey('ctrl', 'alt', 'x')
-pyautogui.hotkey('ctrl', 'alt', 'x')
-
-# 修改为你的快捷键
-pyautogui.hotkey('ctrl', 'alt', 'w')
-pyautogui.hotkey('ctrl', 'alt', 'w')
-```
+| 文件 | 位置 | 数量 |
+|------|------|------|
+| `skills/wechat/scripts/wake.py` | 约第 104 行 | 1 处 |
+| `skills/wechat/scripts/search_chat.py` | 约第 70、74 行 | 2 处 |
 
 ---
 
@@ -126,22 +105,11 @@ pyautogui.hotkey('ctrl', 'alt', 'w')
 **原因：** 快捷键配置与脚本不匹配
 
 **解决：**
-1. 确认微信快捷键是 `Ctrl+Alt+X`
+1. 确认微信快捷键是 `Ctrl+Alt+S`
 2. 或修改脚本中的快捷键配置
 3. 手动测试快捷键是否有效
 
 ---
 
-## 📞 需要帮助？
-
-如果配置遇到问题：
-
-1. 检查微信版本是否支持快捷键
-2. 确认快捷键配置正确
-3. 手动测试快捷键是否有效
-4. 查看技能文档的故障排除部分
-
----
-
 *最后更新：2026-02-28*  
-*适用版本：wechat-automation v1.0.0+*
+*适用版本：wechat-automation v2.0.0*

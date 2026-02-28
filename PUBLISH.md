@@ -4,7 +4,7 @@
 
 ✅ 技能包已整理完成，可以发布！
 
-**版本：** v2.0.0（整合版）
+**版本：** v2.0.1（完整版）
 
 ---
 
@@ -17,14 +17,14 @@ packages/wechat-automation/
 ├── CONFIG.md                     # 快捷键配置指南
 ├── PUBLISH.md                    # 本文件（发布指南）
 └── skills/
-    └── wechat/                   # 整合版技能（v2.0.0）
-        ├── SKILL.md
+    └── wechat/                   # 微信自动化技能（v2.0.1）
+        ├── SKILL.md              # 技能文档
         └── scripts/
-            ├── main.py           # 统一入口
+            ├── main.py           # 统一入口（可选）
             ├── wake.py           # 唤醒微信
             ├── search_chat.py    # 搜索聊天
-            ├── send_message.py   # 发送文本
-            └── send_file.py      # 发送文件
+            ├── send_message.py   # 发送文本（完整流程）
+            └── send_file.py      # 发送文件（完整流程）
 ```
 
 **总计：** 6 个文件
@@ -58,8 +58,8 @@ packages/wechat-automation/
 
 4. **添加版本标签**
    ```bash
-   git tag v2.0.0
-   git push origin v2.0.0
+   git tag v2.0.1
+   git push origin v2.0.1
    ```
 
 #### 别人安装方式
@@ -139,6 +139,7 @@ npx skills add <your-username>/wechat-automation
 - [x] 编码问题已修复（UTF-8）
 - [x] 无头模式已配置
 - [x] 错误处理完善
+- [x] `send_file.py` 复制文件 bug 已修复
 
 ### 功能测试
 
@@ -147,6 +148,7 @@ npx skills add <your-username>/wechat-automation
 - [x] 发送消息 ✓
 - [x] 发送文件 ✓
 - [x] 统一入口 ✓
+- [x] 独立运行 ✓
 
 ### 依赖检查
 
@@ -157,13 +159,12 @@ npx skills add <your-username>/wechat-automation
 
 ## 📊 版本规划
 
-### v2.0.0（当前版本）
+### v2.0.1（当前版本）
 
-- ✅ 整合版统一入口
-- ✅ 微信唤醒
-- ✅ 聊天窗口搜索
-- ✅ 文本消息发送
-- ✅ 文件/图片发送
+- ✅ 每个发送脚本可独立运行（完整流程）
+- ✅ 修复文件发送 bug
+- ✅ 默认快捷键 `Ctrl+Alt+S`
+- ✅ 统一入口 `main.py`（可选使用）
 
 ### v2.1.0（计划）
 
@@ -217,4 +218,4 @@ npx skills add <your-username>/wechat-automation
 ---
 
 *最后更新：2026-02-28*  
-*版本：v2.0.0*
+*版本：v2.0.1*

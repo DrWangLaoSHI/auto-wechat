@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-微信发送文件/图片脚本
-功能：通过 PowerShell Set-Clipboard 复制文件到剪贴板并粘贴到微信聊天窗口
-前提：聊天窗口已打开，光标已聚焦到输入框
+微信发送文件/图片脚本（完整版）
+功能：唤醒微信 → 搜索聊天 → 发送文件/图片
+用法：
+    python send_file.py 文件传输助手 C:/path/to/image.png
+    python send_file.py 张三 C:/path/to/file.pdf
 """
 
 import pyautogui
@@ -14,6 +16,10 @@ import subprocess
 
 pyautogui.PAUSE = 0.5
 pyautogui.FAILSAFE = True
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+WECHAT_WAKE = os.path.join(SCRIPT_DIR, 'wake.py')
+WECHAT_SEARCH = os.path.join(SCRIPT_DIR, 'search_chat.py')
 
 
 def copy_file_to_clipboard(file_path):
@@ -28,6 +34,8 @@ def copy_file_to_clipboard(file_path):
     """
     abs_path = os.path.abspath(file_path)
     
+    print(f"\n[步骤 3] 复制文件到剪贴板...")
+    print(f"      文件：{file_path}")
     print(f"      执行 PowerShell 命令...")
     ps_command = f"Set-Clipboard -Path '{abs_path}'"
     
@@ -45,82 +53,95 @@ def copy_file_to_clipboard(file_path):
         return False
 
 
-def send_file(file_path, message=None):
+def send_file(file_path):
     """
-    发送文件/图片
+    发送文件/图片（假设聊天窗口已打开）
     
     Args:
         file_path: 文件路径
-        message: 附加消息（可选）
     """
     if not os.path.exists(file_path):
         print(f"[ERROR] 文件不存在：{file_path}")
         return False
     
-    print(f"\n[步骤 1] 复制文件到剪贴板...")
-    print(f"      文件：{file_path}")
-    
+    # 步骤 3: 复制文件到剪贴板
     success = copy_file_to_clipboard(file_path)
     if not success:
-        print("[ERROR] 复制文件到剪贴板失败")
+        print("[ERROR] 复制文件失败")
         return False
     
     time.sleep(0.5)
     
-    print("\n[步骤 2] 粘贴文件到微信...")
+    print("\n[步骤 4] 粘贴文件到微信...")
     pyautogui.hotkey('ctrl', 'v')
     time.sleep(1.5)
     
-    if message:
-        print("\n[步骤 3] 发送文件...")
-        pyautogui.press('enter')
-        time.sleep(0.5)
-        
-        print("\n[步骤 4] 发送附加消息...")
-        import pyperclip
-        pyperclip.copy(message)
-        time.sleep(0.3)
-        pyautogui.hotkey('ctrl', 'v')
-        time.sleep(0.5)
-        pyautogui.press('enter')
-    else:
-        print("\n[步骤 3] 发送文件...")
-        pyautogui.press('enter')
-    
+    print("\n[步骤 5] 发送文件...")
+    pyautogui.press('enter')
     time.sleep(1)
     
     print("\n[完成] 文件已发送")
     return True
 
 
-def main(file_path, message=None):
-    """主函数"""
+def main(chat_name, file_path):
+    """主函数 - 完整流程"""
     print("="*60)
-    print("微信发送文件/图片")
+    print("微信自动化 - 发送文件/图片")
     print("="*60)
-    print(f"文件：{file_path}")
-    if message:
-        print(f"消息：{message}")
+    print(f"目标聊天：{chat_name}")
+    print(f"文件路径：{file_path}")
     print("="*60)
     
-    success = send_file(file_path, message)
+    if not os.path.exists(file_path):
+        print(f"[ERROR] 文件不存在：{file_path}")
+        return False
+    
+    # 步骤 1: 唤醒微信
+    print("\n[步骤 1/5] 唤醒微信...")
+    if os.path.exists(WECHAT_WAKE):
+        result = subprocess.run([sys.executable, WECHAT_WAKE], capture_output=True, text=True)
+        if result.returncode != 0:
+            print("[WARN] 唤醒微信失败，继续尝试...")
+    else:
+        print("[WARN] wake.py 不存在，跳过")
+    time.sleep(1)
+    
+    # 步骤 2: 搜索聊天
+    print(f"\n[步骤 2/5] 搜索'{chat_name}'...")
+    if os.path.exists(WECHAT_SEARCH):
+        result = subprocess.run([sys.executable, WECHAT_SEARCH, chat_name], 
+                              capture_output=True, text=True)
+        if result.returncode != 0:
+            print("[ERROR] 搜索聊天窗口失败")
+            print(result.stderr)
+            return False
+    else:
+        print("[WARN] search_chat.py 不存在，跳过")
+    time.sleep(2)
+    
+    # 步骤 3-5: 发送文件
+    success = send_file(file_path)
     
     print("\n" + "="*60)
     if success:
-        print("[完成] 文件发送成功")
-        return 0
+        print("[OK] 文件已发送到：" + chat_name)
+        return True
     else:
         print("[失败] 文件发送失败")
-        return 1
+        return False
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2:
-        print("用法：python send_file.py <文件路径> [附加消息]")
-        print("示例：python send_file.py test-image.png")
-        print("      python send_file.py test.pdf '请查收文件'")
+    if len(sys.argv) < 3:
+        print("用法：python send_file.py <聊天名称> <文件路径>")
+        print("示例：")
+        print("  python send_file.py 文件传输助手 C:\\image.png")
+        print("  python send_file.py 张三 C:\\document.pdf")
         sys.exit(1)
     
-    file_path = sys.argv[1]
-    message = ' '.join(sys.argv[2:]) if len(sys.argv) > 2 else None
-    sys.exit(main(file_path, message))
+    chat_name = sys.argv[1]
+    file_path = sys.argv[2]
+    
+    success = main(chat_name, file_path)
+    sys.exit(0 if success else 1)
