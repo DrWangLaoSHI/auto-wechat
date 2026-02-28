@@ -38,16 +38,16 @@
 
 ```bash
 # 1. 下载技能包
-git clone https://github.com/<username>/wechat-automation-skills.git
+git clone https://github.com/DrWangLaoSHI/auto-wechat.git
 
 # 2. 复制技能到 workspace
-cp -r wechat-automation-skills/skills/* <workspace>/skills/
+cp -r auto-wechat/skills/* <workspace>/skills/
 ```
 
 #### 方式 2：OpenClaw Skills CLI
 
 ```bash
-npx skills add <github-username>/wechat-automation-skills
+npx skills add github.com/DrWangLaoSHI/auto-wechat
 ```
 
 #### 方式 3：手动复制
@@ -275,6 +275,7 @@ MIT License
 
 ## 🔗 相关链接
 
+- **GitHub 仓库：** https://github.com/DrWangLaoSHI/auto-wechat
 - [OpenClaw 官方文档](https://docs.openclaw.ai)
 - [ClawHub 技能市场](https://clawhub.com)
 - [OpenClaw GitHub](https://github.com/openclaw/openclaw)
